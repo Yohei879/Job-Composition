@@ -8,16 +8,18 @@
 //エフェクトデータ
 struct PlayerAnimationData
 {
-	bool active;
-	bool isLoop;
-	int handle;
-	int nowFrame;
-	int frameNum;
-	int frameWidth;
+	bool isLoop;			
+	bool active;	
+	bool invisible;
+	int handle;				
+	int nowFrame;			
+	int frameNum;			
+	int frameWidth;			
 	int frameHeight;
-	int timer;
-	int interval;
-	VECTOR pos;
+	int invisibleTimer;		
+	int timer;				
+	int interval;				
+	VECTOR pos;				
 };
 
 //各関数の宣言

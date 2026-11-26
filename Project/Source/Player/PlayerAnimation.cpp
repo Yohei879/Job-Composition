@@ -20,6 +20,7 @@ void InitPlayerAnimation()
 	{
 		animation->active = false;
 		animation->isLoop = false;
+		animation->interval = false;
 		animation->handle = 0;
 		animation->nowFrame = 0;
 		animation->frameNum = 0;
@@ -37,18 +38,16 @@ void LoadPlayerAnimation()
 	g_PlayerAnimationHandle[PLAYER_WALK_DOWN] = LoadGraph("Data/Player/PlayerDown.png");
 	g_PlayerAnimationHandle[PLAYER_WALK_LEFT] = LoadGraph("Data/Player/PlayerLeft.png");
 	g_PlayerAnimationHandle[PLAYER_WALK_RIGHT] = LoadGraph("Data/Player/PlayerRight.png");
-	g_PlayerAnimationHandle[PLAYER_KINOKEN_UP] = LoadGraph("Data/Player/PalyerMo-syonUp.png");
+	g_PlayerAnimationHandle[PLAYER_KINOKEN_UP] = LoadGraph("Data/Player/PlayerMo-syonUp.png");
 	g_PlayerAnimationHandle[PLAYER_KINOKEN_LEFT] = LoadGraph("Data/Player/PlayerMo-syonLeft.png");
 	g_PlayerAnimationHandle[PLAYER_KINOKEN_RIGHT] = LoadGraph("Data/Player/PlayerMo-syonRight.png");
 	g_PlayerAnimationHandle[PLAYER_KINOKEN_DOWN] = LoadGraph("Data/Player/PlayerMo-syonDown.png");
-
-	
 }
 
 void StepPlayerAnimation()
 {
 	PlayerAnimationData* animation = g_AnimationData;
-	for (int i = 0; i < PLAYER_ANIMATION_MAX; i++,animation)
+	for (int i = 0; i < PLAYER_ANIMATION_MAX; i++, animation)
 	{
 		if (!animation->active)continue;
 
@@ -57,7 +56,7 @@ void StepPlayerAnimation()
 			animation->timer = animation->interval;
 			animation->nowFrame++;
 
-			if (animation->nowFrame>=animation->frameNum)
+			if (animation->nowFrame >= animation->frameNum)
 			{
 				if (animation->isLoop == true)
 				{
@@ -77,6 +76,7 @@ void StepPlayerAnimation()
 
 void UpdatePlayerAnimation()
 {
+
 }
 
 void DrawPlayerAnimation()
@@ -85,20 +85,30 @@ void DrawPlayerAnimation()
 	PlayerAnimationData* animation = g_AnimationData;
 	CameraData* camera = GetCamera();
 
-	for (int i = 0; i < PLAYER_ANIMATION_MAX; i++,animation++)
+	for (int i = 0; i < PLAYER_ANIMATION_MAX; i++, animation++)
 	{
-		//
+		//死んでいたら処理しない
 		if (!animation->active)continue;
-		
 		//1コマ分の横幅(animation->frameWidth)と
 		//現在のコマ数(animation->nowFrame)から、
-		//切り取る部分を計算する　
-
+		//切り取る部分を計算する
 		int srcX = animation->nowFrame * animation->frameWidth;
 		int srcY = 0.0f;
-
-		//DrawRectGraph関数で描画すべきコマの部分で描画する
-		DrawRectGraph((int)player.body.pos.x - camera->pos.x, (int)player.body.pos.y - camera->pos.y, srcX, srcY, animation->frameWidth, animation->frameHeight, animation->handle, TRUE);
+		//無敵の時は点滅する
+		if (animation->interval)
+		{
+			//3フレームに1度だけ描画して点滅させる
+			if (animation->invisibleTimer % 3 == 0)
+			{
+				//DrawRectGraph関数で描画すべきコマの部分で描画する
+				DrawRectGraph((int)player.body.pos.x - camera->pos.x, (int)player.body.pos.y - camera->pos.y, srcX, srcY, animation->frameWidth, animation->frameHeight, animation->handle, TRUE);
+			}			
+		}
+		else
+		{
+			//DrawRectGraph関数で描画すべきコマの部分で描画する
+			DrawRectGraph((int)player.body.pos.x - camera->pos.x, (int)player.body.pos.y - camera->pos.y, srcX, srcY, animation->frameWidth, animation->frameHeight, animation->handle, TRUE);
+		}
 	}
 }
 
@@ -113,7 +123,7 @@ void FinPlayerAnimation()
 //アニメーション再生
 void PlayPlayerAnimation(PlayerAnimationType type, int interval, bool isLoop)
 {
-	 current = type;
+	current = type;
 	//
 	PlayerAnimationMasterParameter param = PLAYER_ANIMATION_MASTER_PARAM[type];
 

@@ -15,6 +15,7 @@ struct AnimationData
 	int frameNum;
 	int frameWidth;
 	int frameHeight;
+	int invisibleTimer;
 	int timer;
 	int interval;
 	VECTOR pos;

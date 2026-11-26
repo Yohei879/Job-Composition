@@ -74,15 +74,20 @@ void DrawAnimation()
 		//
 		if (!animation->active)continue;
 		
-		//1コマ分の横幅(animation->frameWidth)と
-		//現在のコマ数(animation->nowFrame)から、
-		//切り取る部分を計算する　
+		// 無敵の時は点滅する
+		if (animation->invisibleTimer)
+		{
+			// 3フレームに1度だけ描画して点滅させる
+			if (animation->invisibleTimer % 3 == 0)
+			{
+				int srcX = animation->nowFrame * animation->frameWidth;
+				int srcY = 0.0f;
 
-		int srcX = animation->nowFrame * animation->frameWidth;
-		int srcY = 0.0f;
-
-		//DrawRectGraph関数で描画すべきコマの部分で描画する
-		DrawRectGraph((int)animation->pos.x, (int)animation->pos.y, srcX, srcY, animation->frameWidth, animation->frameHeight, animation->handle, TRUE);
+				//DrawRectGraph関数で描画すべきコマの部分で描画する
+				DrawRectGraph((int)animation->pos.x, (int)animation->pos.y, srcX, srcY, animation->frameWidth, animation->frameHeight, animation->handle, TRUE);
+			}
+		}
+		
 	}
 }
 

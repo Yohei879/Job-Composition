@@ -170,10 +170,6 @@ void StepPlayer()
 		}
 	}
 
-
-	//Xkey‚ÅƒJƒƒ‰ˆÚ“®
-	//if (IsInputKey(KEY_X))
-
 	//Zkey‚ÅUŒ‚
 	if (IsInputKey(KEY_Z))
 	{
@@ -208,7 +204,11 @@ void StepPlayer()
 		}
 
 	}
-
+	// –³“G’†‚Ìˆ—
+	if (g_PlayerData.invisible)
+	{
+		g_PlayerData.invisibleTimer--;
+	}
 }
 
 void PlayerAnimationEnd(PlayerAnimationType type)
@@ -243,9 +243,6 @@ void  UpdatePlayer()
 
 	// “–‚½‚è”»’è•t‚«‚ÅˆÚ“®
 	MoveWithMapCollision(&g_PlayerData.body);
-
-
-
 
 	// –³“G’†‚Ìˆ—
 	if (g_PlayerData.invisible)
