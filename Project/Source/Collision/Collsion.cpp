@@ -53,7 +53,6 @@ void CheckPlayerSlime()
 {
 	// プレイヤーとSlimeの当たり判定
 	PlayerData player = GetPlayer();
-
 	EnemyData* enemy = GetSlime();
 
 	// プレイヤーが生きていて無敵でない時だけ判定する

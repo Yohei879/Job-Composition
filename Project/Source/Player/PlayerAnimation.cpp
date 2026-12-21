@@ -21,6 +21,7 @@ void InitPlayerAnimation()
 		animation->active = false;
 		animation->isLoop = false;
 		animation->interval = false;
+		animation->invisible = false;
 		animation->handle = 0;
 		animation->nowFrame = 0;
 		animation->frameNum = 0;
@@ -72,6 +73,12 @@ void StepPlayerAnimation()
 		}
 		animation->timer--;
 	}
+	// –³“G’†‚Ìˆ—
+	if (g_AnimationData->invisible)
+	{
+		g_AnimationData->invisibleTimer--;
+	}
+	
 }
 
 void UpdatePlayerAnimation()
@@ -95,10 +102,10 @@ void DrawPlayerAnimation()
 		int srcX = animation->nowFrame * animation->frameWidth;
 		int srcY = 0.0f;
 		//–³“G‚ÌŽž‚Í“_–Å‚·‚é
-		if (animation->interval)
+		if (player.invisible)
 		{
 			//3ƒtƒŒ[ƒ€‚É1“x‚¾‚¯•`‰æ‚µ‚Ä“_–Å‚³‚¹‚é
-			if (animation->invisibleTimer % 3 == 0)
+			if (player.invisibleTimer % 3 == 0)
 			{
 				//DrawRectGraphŠÖ”‚Å•`‰æ‚·‚×‚«ƒRƒ}‚Ì•”•ª‚Å•`‰æ‚·‚é
 				DrawRectGraph((int)player.body.pos.x - camera->pos.x, (int)player.body.pos.y - camera->pos.y, srcX, srcY, animation->frameWidth, animation->frameHeight, animation->handle, TRUE);

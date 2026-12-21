@@ -50,7 +50,7 @@ struct PlayerAnimationParam
 #define PLAYER_DEFAULT_LIFE (2)
 
 // リスポーンまでの待機時間
-#define PLAYER_RESPAWN_WAIT (180)
+#define PLAYER_RESPAWN_WAIT (20)
 
 // リスポーン時の無敵時間
 #define PLAYER_RESPAWN_INVISIBLE_TIME (180)
@@ -183,7 +183,6 @@ void StepPlayer()
 			if (g_PlayerData.body.dir == PLAYER_DIR_UP)
 			{
 				PlayPlayerAnimation(PLAYER_KINOKEN_UP, 20, false);
-
 			}
 			//右攻撃アニメーション
 			if (g_PlayerData.body.dir == PLAYER_DIR_RIGHT)
