@@ -8,6 +8,7 @@
 #include "../../Enemy/EnemyManager.h"
 #include "../../UI/UIImage.h"
 #include "../../UI/UIText.h"
+#include "../../Attack/AttackManager.h"
 
 
 // 背景のスピード
@@ -32,6 +33,9 @@ void InitPlayScene()
 
 	//エネミー初期化
 	InitEnemy();
+
+	//攻撃初期化
+	InitAllAttack();
 }
 
 void LoadPlayScene()
@@ -90,6 +94,9 @@ void StepPlayScene()
 
 	//アニメーションステップ
 	StepAnimation();
+
+	//攻撃スッテプ
+	StepAllAttack();
 }
 
 void UpdatePlayScene()
@@ -113,6 +120,9 @@ void UpdatePlayScene()
 
 	//アニメーション更新
 	UpdateAnimation();
+
+	//攻撃更新
+	UpdateAllAttack();
 }
 
 void DrawPlayScene()

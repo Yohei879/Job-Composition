@@ -29,3 +29,4 @@ EnemyData* GetSlime();
 
 //“–‚½‚è”»’èŠÖ˜A
 void SlimeHitPlayer(int index);
+void SlimeHitPlayerAttack(int index);

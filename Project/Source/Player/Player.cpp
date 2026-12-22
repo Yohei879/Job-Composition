@@ -9,6 +9,7 @@
 #include "../Animation/Animation.h"
 #include "PlayerAnimation.h"
 #include "../Map/MapManager.h"
+#include "../Attack/AttackManager.h"
 
 // アニメーション用パラメータ
 struct PlayerAnimationParam
@@ -26,7 +27,7 @@ struct PlayerAnimationParam
 #define PLAYER_DEFAULT_POS_X (200.0f)
 #define PLAYER_DEFAULT_POS_Y (250.0f)
 #define PLAYER_MOVE_SPEED (3.0f)
-#define PLAYER_NORMAL_SHOT_INTERVAL (5)
+#define PLAYER_NORMAL_ATTACK (5)
 
 
 
@@ -55,6 +56,7 @@ struct PlayerAnimationParam
 // リスポーン時の無敵時間
 #define PLAYER_RESPAWN_INVISIBLE_TIME (180)
 
+//攻撃関連
 #define ATTACK_OFFSET_X (50.0f)
 #define ATTACK_OFFSET_Y (10.0f)
 
@@ -173,9 +175,13 @@ void StepPlayer()
 	//Zkeyで攻撃
 	if (IsInputKey(KEY_Z))
 	{
+		//攻撃位置はちょっと前から
+		float attackX = g_PlayerData.body.pos.x + ATTACK_OFFSET_X;
+		float attackY = g_PlayerData.body.pos.y + ATTACK_OFFSET_Y;
+
 		if (g_PlayerData.body.state == ACTION_STATE_WALK)
 		{
-
+			RequestFireAttack(ATTACK_LIFE, attackX,attackY,ATTACK_SPEED,0.0f,ATTACK_RADIUS);
 
 			g_PlayerData.body.state = ACTION_STATE_ATTACK;
 			// テスト

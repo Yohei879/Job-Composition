@@ -19,9 +19,6 @@
     <Filter Include="Source\Scene">
       <UniqueIdentifier>{97ecbd1d-844f-4e26-a5fd-1afb9e51922d}</UniqueIdentifier>
     </Filter>
-    <Filter Include="Source\Scene\Title">
-      <UniqueIdentifier>{570e5b5b-ea44-4aff-96ed-a01cbd166ee0}</UniqueIdentifier>
-    </Filter>
     <Filter Include="Source\Scene\Play">
       <UniqueIdentifier>{05d26764-de9b-418c-bdc7-44a9cd443ed1}</UniqueIdentifier>
     </Filter>
@@ -57,6 +54,9 @@
     </Filter>
     <Filter Include="Source\Attack">
       <UniqueIdentifier>{9c8b236d-081f-4cf4-a4e0-bf499acfadff}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Source\Scene\Title">
+      <UniqueIdentifier>{570e5b5b-ea44-4aff-96ed-a01cbd166ee0}</UniqueIdentifier>
     </Filter>
   </ItemGroup>
   <ItemGroup>

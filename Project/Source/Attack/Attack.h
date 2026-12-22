@@ -1,11 +1,12 @@
 #pragma once
 #include "DxLib.h"
 
+#define ATTACK_MAX (128)
+
 //UŒ‚‚Ìƒf[ƒ^
 struct AttackData
 {
 	bool active;
-	int handle;
 	int life;
 	float radius;
 	VECTOR pos;
@@ -21,7 +22,7 @@ void DrawAttack();
 void FinAttack();
 
 //UŒ‚ŠÖ”
-void FireBullet(int life, float posX, float posY, float moveX, float moveY, float radius);
+void FireAttack(int life, float posX, float posY, float moveX, float moveY, float radius);
 
 AttackData* GetAttack();
 

@@ -6,6 +6,7 @@
 #include "../Map/MapParameter.h"
 #include "../Player/Player.h"
 #include "../Player/PlayerAnimation.h"
+#include "../Attack/Attack.h"
 #include <math.h>
 
 bool CheckSquareSquare(float squareA_PosX, float squareA_PosY, float squareA_Width, float squareA_Height, float squareB_PosX, float squareB_PosY, float squareB_Width, float squareB_Height)
@@ -72,7 +73,7 @@ void CheckPlayerSlime()
 			float enemyCenterY = enemy->body.pos.y + enemy->body.height / 2;
 
 			// ‰~‚Å“–‚½‚è”»’è‚ð‚Æ‚é
-			if (CheckCircleCircle(playerCenterX, playerCenterY, PLAYER_RADIUS / 2,
+			if (CheckCircleCircle(playerCenterX, playerCenterY, PLAYER_RADIUS,
 				enemyCenterX, enemyCenterY, ENEMY_SLIME_RADIUS))
 			{
 				PlayerHitEnemy();
@@ -83,8 +84,43 @@ void CheckPlayerSlime()
 
 }
 
+void CheckPlayerAttackSlime()
+{
+	AttackData* attack = GetAttack();
+	for (int i = 0; i < ATTACK_MAX; i++,attack++)
+	{
+		//–¢Žg—p‚ÌUŒ‚‚Í”»’è‚µ‚È‚¢
+		if (!attack->active)continue;
+		
+		//UŒ‚‚Ì’†SÀ•W
+		float attackCenterX = attack->pos.x + attack->radius;
+		float attackCenterY = attack->pos.y + attack->radius;
+
+		EnemyData* slime = GetSlime();
+		for (int j = 0; j < ENEMY_MAX; j++,slime++)
+		{
+			//–¢Žg—p‚Ì“G‚Í”»’è‚µ‚È‚¢
+			if (!slime->active)continue;
+			
+			//ƒXƒ‰ƒCƒ€‚Ì’†SÀ•W
+			float slimeCenterX = slime->body.pos.x + ENEMYSLIME_WIDTH / 2;
+			float slimeCenterY = slime->body.pos.y + ENEMYSLIME_HEIGHT / 2;
+
+			//‰~‚Å“–‚½‚è”»’è‚ð‚Æ‚é
+			if (CheckCircleCircle(attackCenterX,attackCenterY,attack->radius,
+				slimeCenterX,slimeCenterY,ENEMY_SLIME_RADIUS))
+			{
+				AttackHitEnemy(i);
+				SlimeHitPlayerAttack(j);
+			}
+		}
+	}
+}
+
 void CheckCollision()
 {
 	//Player‚ÆSlime‚Ì“–‚½‚è”»’è
 	CheckPlayerSlime();
+	//’e‚ÆƒXƒ‰ƒCƒ€‚Ì“–‚½‚è”»’è
+	CheckPlayerAttackSlime();
 }

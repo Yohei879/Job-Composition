@@ -75,13 +75,18 @@ void DrawSlime()
 	EnemyData* enemy = g_Enemies;
 	for (int i = 0; i < enemyNum; i++, enemy++)
 	{
-		DrawExtendGraph(
-			(int)(enemy->body.pos.x - camera->pos.x) * camera->pos.z,
-			(int)(enemy->body.pos.y - camera->pos.y) * camera->pos.z,
-			((int)(enemy->body.pos.x - camera->pos.x) + MAP_CHIP_WIDTH) * camera->pos.z,
-			((int)(enemy->body.pos.y - camera->pos.y) + MAP_CHIP_HEIGHT) * camera->pos.z,
-			enemy->handle,
-			TRUE);
+		if (enemy->active==true)
+		{
+			DrawExtendGraph(
+				(int)(enemy->body.pos.x - camera->pos.x) * camera->pos.z,
+				(int)(enemy->body.pos.y - camera->pos.y) * camera->pos.z,
+				((int)(enemy->body.pos.x - camera->pos.x) + MAP_CHIP_WIDTH) * camera->pos.z,
+				((int)(enemy->body.pos.y - camera->pos.y) + MAP_CHIP_HEIGHT) * camera->pos.z,
+				enemy->handle,
+				TRUE);
+		}
+		
+		
 	}
 	
 }
@@ -97,8 +102,16 @@ EnemyData* GetSlime()
 
 void SlimeHitPlayer(int index)
 {
-	EnemyData slime = g_Enemies[index];
+	EnemyData* slime = &g_Enemies[index];
 
 	//Õ“Ë‚µ‚½‚çŽ€–S
-	slime.active = false;
+	slime->active = false;
+}
+
+void SlimeHitPlayerAttack(int index)
+{
+	EnemyData* slime = &g_Enemies[index];
+
+	//Õ“Ë‚µ‚½‚çŽ€–S
+	slime->active = false;
 }
